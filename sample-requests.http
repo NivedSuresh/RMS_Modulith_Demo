@@ -1,0 +1,88 @@
+### Spring Modulith POS System - Sample API Requests
+
+### 1. Accept Order - Basic Order
+POST http://localhost:8080/api/orders/accept
+Content-Type: application/json
+
+{
+  "customerName": "John Doe",
+  "items": [
+    {
+      "productId": "PROD-001",
+      "productName": "Burger",
+      "quantity": 2,
+      "unitPrice": 9.99
+    },
+    {
+      "productId": "PROD-005",
+      "productName": "Soda",
+      "quantity": 2,
+      "unitPrice": 2.50
+    }
+  ]
+}
+
+### 2. Accept Order - Large Order (will trigger low stock notification)
+POST http://localhost:8080/api/orders/accept
+Content-Type: application/json
+
+{
+  "customerName": "Jane Smith",
+  "items": [
+    {
+      "productId": "PROD-002",
+      "productName": "Pizza",
+      "quantity": 45,
+      "unitPrice": 12.99
+    },
+    {
+      "productId": "PROD-003",
+      "productName": "Pasta",
+      "quantity": 70,
+      "unitPrice": 8.99
+    }
+  ]
+}
+
+### 3. Accept Order - Multiple Items
+POST http://localhost:8080/api/orders/accept
+Content-Type: application/json
+
+{
+  "customerName": "Bob Johnson",
+  "items": [
+    {
+      "productId": "PROD-001",
+      "productName": "Burger",
+      "quantity": 3,
+      "unitPrice": 9.99
+    },
+    {
+      "productId": "PROD-002",
+      "productName": "Pizza",
+      "quantity": 1,
+      "unitPrice": 12.99
+    },
+    {
+      "productId": "PROD-004",
+      "productName": "Salad",
+      "quantity": 2,
+      "unitPrice": 6.99
+    },
+    {
+      "productId": "PROD-005",
+      "productName": "Soda",
+      "quantity": 4,
+      "unitPrice": 2.50
+    }
+  ]
+}
+
+### Expected Flow:
+# 1. Order is accepted via REST API (POS Module)
+# 2. OrderAcceptedEvent is published to event_publication table (Outbox Pattern)
+# 3. Inventory Module listens and deducts stock
+# 4. InventoryUpdatedEvent is published
+# 5. Notification Module listens to both events and creates notifications
+# 6. Analytics Module listens to both events and updates metrics
+# 7. Events are externalized to Kafka (if configured)
