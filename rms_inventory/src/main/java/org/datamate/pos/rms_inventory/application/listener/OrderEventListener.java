@@ -4,6 +4,7 @@ import org.datamate.pos.rms_inventory.application.service.InventoryService;
 import org.datamate.shared.events.OrderAcceptedEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.modulith.events.ApplicationModuleListener;
 import org.springframework.stereotype.Component;
 
@@ -23,7 +24,7 @@ public class OrderEventListener {
         this.inventoryService = inventoryService;
     }
 
-    @ApplicationModuleListener
+    @KafkaListener(topics = "order.accepted", groupId = "rms_inventory")
     public void onOrderAccepted(OrderAcceptedEvent event) {
         log.info("Inventory module received OrderAcceptedEvent for order: {}", event.orderId());
 

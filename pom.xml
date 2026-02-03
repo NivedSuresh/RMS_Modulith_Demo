@@ -10,5 +10,6 @@
     <modules>
         <module>shared_kernal</module>
         <module>pos</module>
+        <module>rms_inventory</module>
     </modules>
 </project>

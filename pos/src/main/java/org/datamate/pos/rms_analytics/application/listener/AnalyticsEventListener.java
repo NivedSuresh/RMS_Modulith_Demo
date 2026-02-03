@@ -5,6 +5,7 @@ import org.datamate.shared.events.InventoryUpdatedEvent;
 import org.datamate.shared.events.OrderAcceptedEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.modulith.events.ApplicationModuleListener;
 import org.springframework.stereotype.Component;
 
@@ -37,7 +38,15 @@ public class AnalyticsEventListener {
         log.info("Order metrics updated for date: {}", event.acceptedAt());
     }
 
-    @ApplicationModuleListener
+    /**
+     * Listens to inventory updates from the separate inventory microservice via
+     * Kafka.
+     * Note: This uses @KafkaListener (not @ApplicationModuleListener) because the
+     * event
+     * originates from a different microservice, not from within this modulith
+     * application.
+     */
+    @KafkaListener(topics = "inventory.updated", groupId = "rms_analytics")
     public void onInventoryUpdated(InventoryUpdatedEvent event) {
         log.info("Analytics module received InventoryUpdatedEvent for product: {}", event.productId());
 

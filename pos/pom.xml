@@ -33,13 +33,6 @@
     <dependencies>
 
         <dependency>
-            <groupId>org.datamate</groupId>
-            <artifactId>shared_kernal</artifactId>
-            <version>1.0-SNAPSHOT</version>
-        </dependency>
-
-
-        <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-jpa</artifactId>
         </dependency>
@@ -49,6 +42,12 @@
         </dependency>
 
 
+
+        <dependency>
+            <groupId>org.datamate</groupId>
+            <artifactId>shared_kernal</artifactId>
+            <version>1.0-SNAPSHOT</version>
+        </dependency>
 <!--        MODULITH        -->
         <dependency>
             <groupId>org.springframework.modulith</groupId>

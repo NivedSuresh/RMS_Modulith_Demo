@@ -6,6 +6,7 @@ import org.datamate.shared.events.InventoryUpdatedEvent;
 import org.datamate.shared.events.OrderAcceptedEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.modulith.events.ApplicationModuleListener;
 import org.springframework.stereotype.Component;
 
@@ -36,13 +37,20 @@ public class NotificationEventListener {
                 NotificationType.ORDER_ACCEPTED,
                 title,
                 message,
-                event.customerName()
-        );
+                event.customerName());
 
         log.info("Notification created for order acceptance: {}", event.orderId());
     }
 
-    @ApplicationModuleListener
+    /**
+     * Listens to inventory updates from the separate inventory microservice via
+     * Kafka.
+     * Note: This uses @KafkaListener (not @ApplicationModuleListener) because the
+     * event
+     * originates from a different microservice, not from within this modulith
+     * application.
+     */
+    @KafkaListener(topics = "inventory.updated", groupId = "rms_notification")
     public void onInventoryUpdated(InventoryUpdatedEvent event) {
         log.info("Notification module received InventoryUpdatedEvent for product: {}", event.productId());
 
@@ -56,8 +64,7 @@ public class NotificationEventListener {
                     NotificationType.INVENTORY_LOW_STOCK,
                     title,
                     message,
-                    "inventory-manager@rms.com"
-            );
+                    "inventory-manager@rms.com");
 
             log.warn("Low stock notification created for product: {}", event.productId());
         } else {

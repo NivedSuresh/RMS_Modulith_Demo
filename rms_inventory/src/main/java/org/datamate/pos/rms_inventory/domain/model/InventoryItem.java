@@ -72,7 +72,7 @@ public class InventoryItem {
             throw new IllegalArgumentException("Quantity to reserve must be positive");
         }
         if (getAvailableQuantity() < quantity) {
-            throw new org.datamate.pos.rms_inventory.domain.exception.InsufficientStockException(
+            throw new InsufficientStockException(
                     "Insufficient available stock to reserve"
             );
         }
